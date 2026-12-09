@@ -1,0 +1,12 @@
+id = "if"
+name = "Interactive Fiction (IF)"
+version = "0.1.0"
+schema_version = 1
+authors = ["David Seegert <david@peplow.net>"]
+description = "Syntax highlighting for Interactive Fiction (.if) scripts"
+repository = "https://github.com/davidseegert/if-zed"
+
+[grammars.if]
+repository = "https://github.com/davidseegert/if-zed"
+rev = "106cb517641afc8608578d627622bdaa89566486"
+path = "tree-sitter-if"
