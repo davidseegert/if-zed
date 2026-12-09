@@ -1,0 +1,27 @@
+{
+  "name": "tree-sitter-if",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Interactive Fiction (.if) scripting language",
+  "license": "MIT",
+  "keywords": [
+    "incremental",
+    "parsing",
+    "tree-sitter",
+    "interactive-fiction",
+    "if"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davidseegert/if-zed.git",
+    "directory": "tree-sitter-if"
+  },
+  "main": "bindings/node",
+  "files": [
+    "grammar.js",
+    "src"
+  ],
+  "scripts": {
+    "generate": "tree-sitter generate --abi=14",
+    "test": "tree-sitter test"
+  }
+}

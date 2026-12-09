@@ -1,0 +1,315 @@
+/// <reference types="tree-sitter-cli/dsl" />
+// @ts-check
+
+const NAME = /[\p{L}\p{N}_]+/;
+
+module.exports = grammar({
+  name: 'if',
+
+  extras: $ => [
+    /[ \t]/,
+  ],
+
+  rules: {
+    source_file: $ => seq(
+      optional($._statement),
+      repeat(seq($._newline, optional($._statement))),
+    ),
+
+    _newline: _ => /\r?\n/,
+
+    _statement: $ => choice(
+      $.comment,
+      $.protocol_line,
+      $.object_definition,
+      $.command_definition,
+      $.variable_definition,
+      $.script_line,
+      $.if_line,
+      $.else_line,
+      $.loop_line,
+      $.choice_prompt_line,
+      $.text_line,
+    ),
+
+    comment: _ => token(prec(10, /'[^\r\n]*/)),
+
+    // [[SHOW_CANVAS 1024 768]]
+    protocol_line: $ => seq(
+      $.protocol_directive,
+      optional($.comment),
+    ),
+
+    protocol_directive: $ => seq(
+      alias('[[', $.protocol_open),
+      optional($.protocol_tag),
+      repeat($._protocol_arg),
+      alias(']]', $.protocol_close),
+    ),
+
+    protocol_tag: _ => token(/[A-Z][A-Z0-9_]*/),
+
+    _protocol_arg: $ => choice(
+      $.string,
+      $.hex_color,
+      $.system_variable,
+      $.global_variable_ref,
+      $.temp_variable_ref,
+      $.variable_ref,
+      $.float,
+      $.integer,
+      alias(/[^\s\]\r\n"$&#@]+/, $.protocol_arg),
+    ),
+
+    hex_color: _ => token(/#[0-9a-fA-F]{3,8}/),
+
+    // @ chest, wooden box < container
+    object_definition: $ => seq(
+      field('sigil', alias(token(seq(/@@?/, /[ \t]+/)), $.object_sigil)),
+      field('name', $.identifier),
+      optional(seq(
+        ',',
+        repeat1(choice(',', alias($.identifier, $.object_alias))),
+      )),
+      optional(seq(
+        alias('<', $.inheritance_operator),
+        field('parent', alias($.identifier, $.parent_object)),
+      )),
+      optional($.comment),
+    ),
+
+    // ! give <word$item> to <word$target>
+    command_definition: $ => seq(
+      field('sigil', alias('!', $.command_sigil)),
+      repeat(choice(
+        $.command_placeholder,
+        alias($.identifier, $.command_word),
+      )),
+      optional($.comment),
+    ),
+
+    command_placeholder: _ => token(seq(
+      '<',
+      choice('number', 'word'),
+      '$',
+      NAME,
+      '>',
+    )),
+
+    // $ status "closed"  |  $ _prompt "> "  |  & turn 0
+    variable_definition: $ => seq(
+      field('sigil', alias(token(seq(choice('$$', '$', '&'), /[ \t]+/)), $.var_def_sigil)),
+      field('name', $.identifier),
+      repeat($._script_token),
+      optional($.comment),
+    ),
+
+    // : goto #hall  |  ; + 1 2
+    script_line: $ => seq(
+      field('sigil', alias(choice(':', ';'), $.script_sigil)),
+      repeat($._script_token),
+      optional($.comment),
+    ),
+
+    // ? = $health 100
+    if_line: $ => seq(
+      field('sigil', alias('?', $.if_sigil)),
+      repeat($._script_token),
+      optional($.comment),
+    ),
+
+    // ~ ? = $health 50  |  ~  |  ~ Else prose
+    else_line: $ => seq(
+      field('sigil', alias('~', $.else_sigil)),
+      optional(alias('?', $.if_sigil)),
+      repeat($._script_token),
+      optional($.comment),
+    ),
+
+    // % > &w 0  |  %shadow 1..3
+    loop_line: $ => choice(
+      seq(
+        field('sigil', alias(token(seq('%', /[ \t]+/)), $.loop_sigil)),
+        repeat($._script_token),
+        optional($.comment),
+      ),
+      seq(
+        field('sigil', alias('%', $.loop_sigil)),
+        field('var', alias($.identifier, $.loop_variable)),
+        repeat($._script_token),
+        optional($.comment),
+      ),
+    ),
+
+    // > What would you like to ask Tom?
+    choice_prompt_line: $ => seq(
+      field('sigil', alias('>', $.choice_sigil)),
+      repeat($._text_tail),
+      optional($.comment),
+    ),
+
+    // Narrative text, option lines, inline references, etc.
+    text_line: $ => seq(
+      $._text_head,
+      repeat($._text_tail),
+      optional($.comment),
+    ),
+
+    _text_head: $ => choice(
+      $.string,
+      $.command_placeholder,
+      $.line_break,
+      $.parent_variable_ref,
+      $.ellipsis,
+      $.continuation,
+      $.numeric_range,
+      $.float,
+      $.integer,
+      $.system_variable,
+      $.room_object_var_ref,
+      $.room_object_ref,
+      $.room_var_ref,
+      $.object_var_ref,
+      $.object_cmd_ref,
+      $.var_object_ref,
+      $.global_variable_ref,
+      $.temp_variable_ref,
+      $.variable_ref,
+      $.room_ref,
+      $.object_ref,
+      $.word,
+      alias(token(prec(-1, /[^\s\r\n"':;?~%!@$&>\\]/)), $.punctuation),
+    ),
+
+    _text_tail: $ => choice(
+      $.protocol_directive,
+      $.string,
+      $.command_placeholder,
+      $.line_break,
+      $.parent_variable_ref,
+      $.ellipsis,
+      $.continuation,
+      $.numeric_range,
+      $.float,
+      $.integer,
+      $.system_variable,
+      $.room_object_var_ref,
+      $.room_object_ref,
+      $.room_var_ref,
+      $.object_var_ref,
+      $.object_cmd_ref,
+      $.var_object_ref,
+      $.global_variable_ref,
+      $.temp_variable_ref,
+      $.variable_ref,
+      $.room_ref,
+      $.object_ref,
+      $.command_ref,
+      $.word,
+      $.punctuation,
+    ),
+
+    _script_token: $ => choice(
+      $.protocol_directive,
+      $.string,
+      $.command_placeholder,
+      $.line_break,
+      $.parent_variable_ref,
+      $.continuation,
+      $.numeric_range,
+      $.float,
+      $.integer,
+      $.boolean,
+      $.special_constant,
+      $.builtin_control,
+      $.builtin_function,
+      $.system_variable,
+      $.room_object_var_ref,
+      $.room_object_ref,
+      $.room_var_ref,
+      $.object_var_ref,
+      $.object_cmd_ref,
+      $.var_object_ref,
+      $.global_variable_ref,
+      $.temp_variable_ref,
+      $.variable_ref,
+      $.room_ref,
+      $.object_ref,
+      $.command_ref,
+      $.operator,
+      $.identifier,
+      $.word,
+      $.punctuation,
+    ),
+
+    string: $ => seq(
+      '"',
+      repeat(choice(
+        $.escape_sequence,
+        $.global_variable_ref,
+        $.temp_variable_ref,
+        $.variable_ref,
+        alias(/[^"\\$&\r\n]+/, $.string_content),
+        alias(/[$&]/, $.string_content),
+      )),
+      '"',
+    ),
+
+    escape_sequence: _ => token.immediate(/\\./),
+
+    line_break: _ => token(prec(3, choice(/(\\n)+/, /\\\\+/, '\\'))),
+    ellipsis: _ => token(prec(4, /\.{3,}/)),
+    continuation: _ => token(prec(3, '..')),
+
+    numeric_range: _ => token(prec(5, /[0-9]+\.\.[0-9]+/)),
+    float: _ => token(prec(4, /[0-9]+\.[0-9]+/)),
+    integer: _ => token(prec(2, /[0-9]+/)),
+
+    boolean: _ => token(prec(3, choice('true', 'false'))),
+    special_constant: _ => token(prec(3, choice('ERROR', '_inventory'))),
+
+    builtin_control: _ => token(prec(3, choice(
+      'goto', 'look', 'save', 'load', 'reset', 'quit', 'cls',
+    ))),
+
+    builtin_function: _ => token(prec(3, choice(
+      'print', 'stack', 'stack_size',
+      'set', 'get', 'add', 'sub',
+      'take', 'drop', 'use', 'has', 'player_has',
+      'inventory', 'display_inventory', 'i', 'inv',
+      'input', 'input_word', 'input_number', 'input_float', 'input_password',
+      'not', 'eq', 'and', 'or', 'random',
+      'say', 'whisper', 'give', 'online',
+      'create_user', 'login', 'logout', 'change_password', 'change_username', 'delete_user',
+    ))),
+
+    operator: _ => token(prec(2, choice(
+      '!=', '<=', '>=', '=', '<', '>', '+', '-', '*', '/',
+    ))),
+
+    system_variable: _ => token(prec(6, choice(
+      '#command',
+      seq('$_', /[\p{L}\p{N}_]*/),
+    ))),
+
+    // Compound entity / member references
+    room_object_var_ref: _ => token(prec(6, seq('#', NAME, /@@?/, NAME, '$', NAME))),
+    room_object_ref: _ => token(prec(5, seq('#', NAME, /@@?/, NAME))),
+    room_var_ref: _ => token(prec(5, seq('#', NAME, '$', NAME))),
+    object_var_ref: _ => token(prec(5, seq(/@@?/, NAME, '$', NAME))),
+    object_cmd_ref: _ => token(prec(5, seq(/@@?/, NAME, '!', NAME))),
+    var_object_ref: _ => token(prec(5, seq('$', NAME, '@', NAME))),
+
+    parent_variable_ref: _ => token(prec(6, seq('..', choice('$$', '$', '&'), NAME))),
+    global_variable_ref: _ => token(prec(4, seq('$$', NAME))),
+    temp_variable_ref: _ => token(prec(4, seq('&', NAME))),
+    variable_ref: _ => token(prec(3, seq('$', NAME))),
+    room_ref: _ => token(prec(3, seq('#', NAME))),
+    object_ref: _ => token(prec(3, seq(/@@?/, NAME))),
+    command_ref: _ => token(prec(3, seq('!', NAME))),
+
+    identifier: _ => token(prec(1, NAME)),
+    word: _ => token(prec(0, /[\p{L}\p{N}_]+(?:'[\p{L}\p{N}_]+)*/)),
+    punctuation: _ => token(prec(-2, /[^\s\r\n"']/)),
+  },
+});

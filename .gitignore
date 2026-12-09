@@ -1,0 +1,9 @@
+._*
+.DS_Store
+node_modules/
+target/
+grammars/
+*.wasm
+*.so
+*.dylib
+*.o

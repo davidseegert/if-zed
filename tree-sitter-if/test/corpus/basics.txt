@@ -1,0 +1,174 @@
+================================================================================
+Comments and text lines
+================================================================================
+' Full line comment
+You stand in a quiet hall. It's dark!
+Hello ..
+world...
+\
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (text_line
+    (word)
+    (word)
+    (word)
+    (word)
+    (word)
+    (word)
+    (punctuation)
+    (word)
+    (word)
+    (punctuation))
+  (text_line
+    (word)
+    (continuation))
+  (text_line
+    (word)
+    (ellipsis))
+  (text_line
+    (line_break)))
+
+================================================================================
+Objects, commands, scripts, conditionals, and loops
+================================================================================
+$ coins 10
+& turn 0
+
+@ öllampe, lampe < Lichtquelle
+    Eine Öllampe.
+    ! size <number$x> <number$y>
+        [[SHOW_CANVAS $x $y]]
+        ? >= $$coins 2
+            : set $$coins - 2 $$coins
+            : take @öllampe
+        ~
+            No coins.
+    % > &turn 0
+        : set &turn - 1 &turn
+    %idx 1..3
+        Step: $idx
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_definition
+    sigil: (var_def_sigil)
+    name: (identifier)
+    (integer))
+  (variable_definition
+    sigil: (var_def_sigil)
+    name: (identifier)
+    (integer))
+  (object_definition
+    sigil: (object_sigil)
+    name: (identifier)
+    (object_alias)
+    (inheritance_operator)
+    parent: (parent_object))
+  (text_line
+    (word)
+    (word)
+    (punctuation))
+  (command_definition
+    sigil: (command_sigil)
+    (command_word)
+    (command_placeholder)
+    (command_placeholder))
+  (protocol_line
+    (protocol_directive
+      (protocol_open)
+      (protocol_tag)
+      (variable_ref)
+      (variable_ref)
+      (protocol_close)))
+  (if_line
+    sigil: (if_sigil)
+    (operator)
+    (global_variable_ref)
+    (integer))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (global_variable_ref)
+    (operator)
+    (integer)
+    (global_variable_ref))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (object_ref))
+  (else_line
+    sigil: (else_sigil))
+  (text_line
+    (word)
+    (word)
+    (punctuation))
+  (loop_line
+    sigil: (loop_sigil)
+    (operator)
+    (temp_variable_ref)
+    (integer))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (temp_variable_ref)
+    (operator)
+    (integer)
+    (temp_variable_ref))
+  (loop_line
+    sigil: (loop_sigil)
+    var: (loop_variable)
+    (numeric_range))
+  (text_line
+    (word)
+    (punctuation)
+    (variable_ref)))
+
+================================================================================
+Choices, parent vars, compound refs, and strings
+================================================================================
+> Pick a path:
+  1 Left
+    : goto #garden
+  2 Right
+    : set ..$test1 "Done: $name"
+    #hall@chest$locked
+    [[CLEAR_CANVAS #0a6ed2ff]]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (choice_prompt_line
+    sigil: (choice_sigil)
+    (word)
+    (word)
+    (word)
+    (punctuation))
+  (text_line
+    (integer)
+    (word))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_control)
+    (room_ref))
+  (text_line
+    (integer)
+    (word))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (parent_variable_ref)
+    (string
+      (string_content)
+      (variable_ref)))
+  (text_line
+    (room_object_var_ref))
+  (protocol_line
+    (protocol_directive
+      (protocol_open)
+      (protocol_tag)
+      (hex_color)
+      (protocol_close))))

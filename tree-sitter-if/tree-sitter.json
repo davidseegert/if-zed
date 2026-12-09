@@ -1,0 +1,37 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "if",
+      "camelcase": "If",
+      "title": "Interactive Fiction",
+      "scope": "source.if",
+      "file-types": [
+        "if"
+      ],
+      "highlights": [
+        "../languages/if/highlights.scm"
+      ],
+      "brackets": [
+        "../languages/if/brackets.scm"
+      ],
+      "indents": [
+        "../languages/if/indents.scm"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Interactive Fiction (.if) grammar for Tree-sitter and Zed",
+    "authors": [
+      {
+        "name": "David Seegert",
+        "email": "david@peplow.net"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/davidseegert/if-zed"
+    }
+  }
+}

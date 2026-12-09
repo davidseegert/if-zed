@@ -1,0 +1,1458 @@
+[
+  {
+    "type": "choice_prompt_line",
+    "named": true,
+    "fields": {
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "choice_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "ellipsis",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "command_definition",
+    "named": true,
+    "fields": {
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "command_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_word",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "else_line",
+    "named": true,
+    "fields": {
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "else_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "builtin_control",
+          "named": true
+        },
+        {
+          "type": "builtin_function",
+          "named": true
+        },
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_sigil",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "special_constant",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "if_line",
+    "named": true,
+    "fields": {
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "if_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "builtin_control",
+          "named": true
+        },
+        {
+          "type": "builtin_function",
+          "named": true
+        },
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "special_constant",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "loop_line",
+    "named": true,
+    "fields": {
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "loop_sigil",
+            "named": true
+          }
+        ]
+      },
+      "var": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "loop_variable",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "builtin_control",
+          "named": true
+        },
+        {
+          "type": "builtin_function",
+          "named": true
+        },
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "special_constant",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "object_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "parent": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "parent_object",
+            "named": true
+          }
+        ]
+      },
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "object_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "inheritance_operator",
+          "named": true
+        },
+        {
+          "type": "object_alias",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "protocol_directive",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "hex_color",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "protocol_arg",
+          "named": true
+        },
+        {
+          "type": "protocol_close",
+          "named": true
+        },
+        {
+          "type": "protocol_open",
+          "named": true
+        },
+        {
+          "type": "protocol_tag",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "protocol_line",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "script_line",
+    "named": true,
+    "fields": {
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "script_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "builtin_control",
+          "named": true
+        },
+        {
+          "type": "builtin_function",
+          "named": true
+        },
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "special_constant",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "choice_prompt_line",
+          "named": true
+        },
+        {
+          "type": "command_definition",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "else_line",
+          "named": true
+        },
+        {
+          "type": "if_line",
+          "named": true
+        },
+        {
+          "type": "loop_line",
+          "named": true
+        },
+        {
+          "type": "object_definition",
+          "named": true
+        },
+        {
+          "type": "protocol_line",
+          "named": true
+        },
+        {
+          "type": "script_line",
+          "named": true
+        },
+        {
+          "type": "text_line",
+          "named": true
+        },
+        {
+          "type": "variable_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "string",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "string_content",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "text_line",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "ellipsis",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "variable_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "var_def_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "builtin_control",
+          "named": true
+        },
+        {
+          "type": "builtin_function",
+          "named": true
+        },
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "special_constant",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "\"",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "boolean",
+    "named": true
+  },
+  {
+    "type": "builtin_control",
+    "named": true
+  },
+  {
+    "type": "builtin_function",
+    "named": true
+  },
+  {
+    "type": "choice_sigil",
+    "named": true
+  },
+  {
+    "type": "command_placeholder",
+    "named": true
+  },
+  {
+    "type": "command_ref",
+    "named": true
+  },
+  {
+    "type": "command_sigil",
+    "named": true
+  },
+  {
+    "type": "command_word",
+    "named": true
+  },
+  {
+    "type": "comment",
+    "named": true
+  },
+  {
+    "type": "continuation",
+    "named": true
+  },
+  {
+    "type": "ellipsis",
+    "named": true
+  },
+  {
+    "type": "else_sigil",
+    "named": true
+  },
+  {
+    "type": "escape_sequence",
+    "named": true
+  },
+  {
+    "type": "float",
+    "named": true
+  },
+  {
+    "type": "global_variable_ref",
+    "named": true
+  },
+  {
+    "type": "hex_color",
+    "named": true
+  },
+  {
+    "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "if_sigil",
+    "named": true
+  },
+  {
+    "type": "inheritance_operator",
+    "named": true
+  },
+  {
+    "type": "integer",
+    "named": true
+  },
+  {
+    "type": "line_break",
+    "named": true
+  },
+  {
+    "type": "loop_sigil",
+    "named": true
+  },
+  {
+    "type": "loop_variable",
+    "named": true
+  },
+  {
+    "type": "numeric_range",
+    "named": true
+  },
+  {
+    "type": "object_alias",
+    "named": true
+  },
+  {
+    "type": "object_cmd_ref",
+    "named": true
+  },
+  {
+    "type": "object_ref",
+    "named": true
+  },
+  {
+    "type": "object_sigil",
+    "named": true
+  },
+  {
+    "type": "object_var_ref",
+    "named": true
+  },
+  {
+    "type": "operator",
+    "named": true
+  },
+  {
+    "type": "parent_object",
+    "named": true
+  },
+  {
+    "type": "parent_variable_ref",
+    "named": true
+  },
+  {
+    "type": "protocol_arg",
+    "named": true
+  },
+  {
+    "type": "protocol_close",
+    "named": true
+  },
+  {
+    "type": "protocol_open",
+    "named": true
+  },
+  {
+    "type": "protocol_tag",
+    "named": true
+  },
+  {
+    "type": "punctuation",
+    "named": true
+  },
+  {
+    "type": "room_object_ref",
+    "named": true
+  },
+  {
+    "type": "room_object_var_ref",
+    "named": true
+  },
+  {
+    "type": "room_ref",
+    "named": true
+  },
+  {
+    "type": "room_var_ref",
+    "named": true
+  },
+  {
+    "type": "script_sigil",
+    "named": true
+  },
+  {
+    "type": "special_constant",
+    "named": true
+  },
+  {
+    "type": "string_content",
+    "named": true
+  },
+  {
+    "type": "system_variable",
+    "named": true
+  },
+  {
+    "type": "temp_variable_ref",
+    "named": true
+  },
+  {
+    "type": "var_def_sigil",
+    "named": true
+  },
+  {
+    "type": "var_object_ref",
+    "named": true
+  },
+  {
+    "type": "variable_ref",
+    "named": true
+  },
+  {
+    "type": "word",
+    "named": true
+  }
+]
