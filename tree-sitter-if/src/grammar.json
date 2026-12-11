@@ -423,6 +423,14 @@
               {
                 "type": "STRING",
                 "value": "word"
+              },
+              {
+                "type": "STRING",
+                "value": "object"
+              },
+              {
+                "type": "STRING",
+                "value": "text"
               }
             ]
           },
@@ -1174,6 +1182,22 @@
               },
               {
                 "type": "SYMBOL",
+                "name": "system_variable"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "room_object_var_ref"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "room_var_ref"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "object_var_ref"
+              },
+              {
+                "type": "SYMBOL",
                 "name": "global_variable_ref"
               },
               {
@@ -1188,7 +1212,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "PATTERN",
-                  "value": "[^\"\\\\$&\\r\\n]+"
+                  "value": "[^\"\\\\$&#@\\r\\n]+"
                 },
                 "named": true,
                 "value": "string_content"
@@ -1197,7 +1221,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "PATTERN",
-                  "value": "[$&]"
+                  "value": "[$&#@]"
                 },
                 "named": true,
                 "value": "string_content"
@@ -1371,7 +1395,19 @@
             },
             {
               "type": "STRING",
-              "value": "cls"
+              "value": "stack_clear"
+            },
+            {
+              "type": "STRING",
+              "value": "break"
+            },
+            {
+              "type": "STRING",
+              "value": "continue"
+            },
+            {
+              "type": "STRING",
+              "value": "return"
             }
           ]
         }
@@ -1399,6 +1435,22 @@
             },
             {
               "type": "STRING",
+              "value": "dup"
+            },
+            {
+              "type": "STRING",
+              "value": "drop"
+            },
+            {
+              "type": "STRING",
+              "value": "swap"
+            },
+            {
+              "type": "STRING",
+              "value": "over"
+            },
+            {
+              "type": "STRING",
               "value": "set"
             },
             {
@@ -1415,19 +1467,15 @@
             },
             {
               "type": "STRING",
-              "value": "take"
+              "value": "player_take"
             },
             {
               "type": "STRING",
-              "value": "drop"
+              "value": "player_drop"
             },
             {
               "type": "STRING",
-              "value": "use"
-            },
-            {
-              "type": "STRING",
-              "value": "has"
+              "value": "player_use"
             },
             {
               "type": "STRING",
@@ -1435,19 +1483,19 @@
             },
             {
               "type": "STRING",
-              "value": "inventory"
+              "value": "player_inventory"
             },
             {
               "type": "STRING",
-              "value": "display_inventory"
+              "value": "object_move"
             },
             {
               "type": "STRING",
-              "value": "i"
+              "value": "object_hide"
             },
             {
               "type": "STRING",
-              "value": "inv"
+              "value": "object_show"
             },
             {
               "type": "STRING",
@@ -1487,47 +1535,111 @@
             },
             {
               "type": "STRING",
+              "value": "and_all"
+            },
+            {
+              "type": "STRING",
+              "value": "and_n"
+            },
+            {
+              "type": "STRING",
+              "value": "or_all"
+            },
+            {
+              "type": "STRING",
+              "value": "or_n"
+            },
+            {
+              "type": "STRING",
               "value": "random"
             },
             {
               "type": "STRING",
-              "value": "say"
+              "value": "mod"
             },
             {
               "type": "STRING",
-              "value": "whisper"
+              "value": "min"
             },
             {
               "type": "STRING",
-              "value": "give"
+              "value": "max"
             },
             {
               "type": "STRING",
-              "value": "online"
+              "value": "floor"
             },
             {
               "type": "STRING",
-              "value": "create_user"
+              "value": "abs"
             },
             {
               "type": "STRING",
-              "value": "login"
+              "value": "pick"
             },
             {
               "type": "STRING",
-              "value": "logout"
+              "value": "str_concat"
             },
             {
               "type": "STRING",
-              "value": "change_password"
+              "value": "str_contains"
             },
             {
               "type": "STRING",
-              "value": "change_username"
+              "value": "str_len"
             },
             {
               "type": "STRING",
-              "value": "delete_user"
+              "value": "str_lower"
+            },
+            {
+              "type": "STRING",
+              "value": "str_upper"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_say"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_emote"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_whisper"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_give"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_online"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_create_user"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_login"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_logout"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_change_password"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_change_username"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_delete_user"
             }
           ]
         }
@@ -1596,6 +1708,10 @@
             {
               "type": "STRING",
               "value": "#command"
+            },
+            {
+              "type": "STRING",
+              "value": "#_hidden"
             },
             {
               "type": "SEQ",

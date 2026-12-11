@@ -8,7 +8,7 @@
 ; Multimedia protocol tags [[SHOW_CANVAS ...]]
 (protocol_open) @punctuation.bracket
 (protocol_close) @punctuation.bracket
-(protocol_tag) @attribute @tag
+(protocol_tag) @attribute
 (protocol_arg) @string.special
 (hex_color) @constant
 
@@ -37,36 +37,36 @@
 ; Command definitions (! cmd <word$x>)
 (command_sigil) @keyword
 (command_word) @function
-(command_placeholder) @variable.parameter
+(command_placeholder) @variable.special
 
 ; Variable definitions ($ name val, & name val)
 (var_def_sigil) @keyword
 (variable_definition
-  name: (identifier) @variable)
+  name: (identifier) @property)
 
 ; Loop variable (%var)
-(loop_variable) @variable
+(loop_variable) @property
 
 ; Variables & entity references
-(system_variable) @variable @variable.special
-(global_variable_ref) @variable
-(temp_variable_ref) @variable
-(parent_variable_ref) @variable
-(variable_ref) @variable
-(room_ref) @label @constant
+(system_variable) @constant.builtin
+(global_variable_ref) @variable.special
+(temp_variable_ref) @variable.special
+(parent_variable_ref) @variable.special
+(variable_ref) @property
+(room_ref) @constant
 (object_ref) @type
 (command_ref) @function
-(room_object_var_ref) @variable.member @variable
+(room_object_var_ref) @property
 (room_object_ref) @type
-(room_var_ref) @variable.member @variable
-(object_var_ref) @variable.member @variable
+(room_var_ref) @property
+(object_var_ref) @property
 (object_cmd_ref) @function
-(var_object_ref) @variable
+(var_object_ref) @property
 
 ; Operators & constants
 (operator) @operator
 (numeric_range) @number
-(float) @number @number.float
+(float) @number
 (integer) @number
 (boolean) @boolean
 (special_constant) @constant

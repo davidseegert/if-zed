@@ -90,7 +90,7 @@ module.exports = grammar({
 
     command_placeholder: _ => token(seq(
       '<',
-      choice('number', 'word'),
+      choice('number', 'word', 'object', 'text'),
       '$',
       NAME,
       '>',
@@ -246,11 +246,15 @@ module.exports = grammar({
       '"',
       repeat(choice(
         $.escape_sequence,
+        $.system_variable,
+        $.room_object_var_ref,
+        $.room_var_ref,
+        $.object_var_ref,
         $.global_variable_ref,
         $.temp_variable_ref,
         $.variable_ref,
-        alias(/[^"\\$&\r\n]+/, $.string_content),
-        alias(/[$&]/, $.string_content),
+        alias(/[^"\\$&#@\r\n]+/, $.string_content),
+        alias(/[$&#@]/, $.string_content),
       )),
       '"',
     ),
@@ -269,18 +273,19 @@ module.exports = grammar({
     special_constant: _ => token(prec(3, choice('ERROR', '_inventory'))),
 
     builtin_control: _ => token(prec(3, choice(
-      'goto', 'look', 'save', 'load', 'reset', 'quit', 'cls',
+      'goto', 'look', 'save', 'load', 'reset', 'quit', 'stack_clear', 'break', 'continue', 'return',
     ))),
 
     builtin_function: _ => token(prec(3, choice(
-      'print', 'stack', 'stack_size',
+      'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over',
       'set', 'get', 'add', 'sub',
-      'take', 'drop', 'use', 'has', 'player_has',
-      'inventory', 'display_inventory', 'i', 'inv',
+      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory',
+      'object_move', 'object_hide', 'object_show',
       'input', 'input_word', 'input_number', 'input_float', 'input_password',
-      'not', 'eq', 'and', 'or', 'random',
-      'say', 'whisper', 'give', 'online',
-      'create_user', 'login', 'logout', 'change_password', 'change_username', 'delete_user',
+      'not', 'eq', 'and', 'or', 'and_all', 'and_n', 'or_all', 'or_n', 'random', 'mod', 'min', 'max', 'floor', 'abs', 'pick',
+      'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper',
+      'mud_say', 'mud_emote', 'mud_whisper', 'mud_give', 'mud_online',
+      'mud_create_user', 'mud_login', 'mud_logout', 'mud_change_password', 'mud_change_username', 'mud_delete_user',
     ))),
 
     operator: _ => token(prec(2, choice(
@@ -288,7 +293,7 @@ module.exports = grammar({
     ))),
 
     system_variable: _ => token(prec(6, choice(
-      '#command',
+      '#_hidden',
       seq('$_', /[\p{L}\p{N}_]*/),
     ))),
 

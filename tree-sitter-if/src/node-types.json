@@ -962,7 +962,23 @@
           "named": true
         },
         {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
           "type": "string_content",
+          "named": true
+        },
+        {
+          "type": "system_variable",
           "named": true
         },
         {

@@ -43,9 +43,13 @@ $ coins 10
         [[SHOW_CANVAS $x $y]]
         ? >= $$coins 2
             : set $$coins - 2 $$coins
-            : take @öllampe
+            : player_take @öllampe
         ~
             No coins.
+    ? and_all $$flag true
+        : print or_n 2 false true
+        : print and_n 2 true false
+        : print or_all false $$flag
     % > &turn 0
         : set &turn - 1 &turn
     %idx 1..3
@@ -106,6 +110,31 @@ $ coins 10
     (word)
     (word)
     (punctuation))
+  (if_line
+    sigil: (if_sigil)
+    (builtin_function)
+    (global_variable_ref)
+    (boolean))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (builtin_function)
+    (integer)
+    (boolean)
+    (boolean))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (builtin_function)
+    (integer)
+    (boolean)
+    (boolean))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (builtin_function)
+    (boolean)
+    (global_variable_ref))
   (loop_line
     sigil: (loop_sigil)
     (operator)
@@ -134,7 +163,7 @@ Choices, parent vars, compound refs, and strings
   1 Left
     : goto #garden
   2 Right
-    : set ..$test1 "Done: $name"
+    : set ..$test1 "Done: $name $_room @chest$locked"
     #hall@chest$locked
     [[CLEAR_CANVAS #0a6ed2ff]]
 
@@ -163,7 +192,9 @@ Choices, parent vars, compound refs, and strings
     (parent_variable_ref)
     (string
       (string_content)
-      (variable_ref)))
+      (variable_ref)
+      (system_variable)
+      (object_var_ref)))
   (text_line
     (room_object_var_ref))
   (protocol_line
