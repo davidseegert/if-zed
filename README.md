@@ -31,3 +31,4 @@ When you update `tree-sitter-if`, commit the generated `tree-sitter-if/src/` fil
 - **Engine & Compiler (`if-lang`)**: <https://github.com/davidseegert/if-lang>
 - **VS Code Extension (`if-vscode`)**: <https://github.com/davidseegert/if-vscode>
 - **Website & Docs (`if-website`)**: <https://github.com/davidseegert/if-website>
+- **Agent Skills (`if-skill`)**: <https://github.com/davidseegert/if-skills>

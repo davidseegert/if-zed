@@ -279,8 +279,8 @@ module.exports = grammar({
     builtin_function: _ => token(prec(3, choice(
       'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over',
       'set', 'get', 'add', 'sub',
-      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory',
-      'object_move', 'object_hide', 'object_show',
+      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory', 'player_inventory_print',
+      'object_move', 'object_hide', 'object_show', 'object_parent', 'object_inside', 'object_count', 'object_children_print', 'object_children',
       'input', 'input_word', 'input_number', 'input_float', 'input_password',
       'not', 'eq', 'and', 'or', 'and_all', 'and_n', 'or_all', 'or_n', 'random', 'mod', 'min', 'max', 'floor', 'abs', 'pick',
       'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper',
