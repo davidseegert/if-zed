@@ -29,6 +29,7 @@ module.exports = grammar({
       $.else_line,
       $.loop_line,
       $.choice_prompt_line,
+      $.raw_line,
       $.text_line,
     ),
 
@@ -146,6 +147,24 @@ module.exports = grammar({
       field('sigil', alias('>', $.choice_sigil)),
       repeat($._text_tail),
       optional($.comment),
+    ),
+
+    // |    [Library] -- [Hall]
+    raw_line: $ => prec(1, seq(
+      alias('|', $.raw_sigil),
+      repeat($._raw_tail),
+    )),
+
+    _raw_tail: $ => choice(
+      $.system_variable,
+      $.global_variable_ref,
+      $.temp_variable_ref,
+      $.variable_ref,
+      $.float,
+      $.integer,
+      $.word,
+      alias("'", $.punctuation),
+      $.punctuation,
     ),
 
     // Narrative text, option lines, inline references, etc.

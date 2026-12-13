@@ -18,6 +18,7 @@
 (else_sigil) @keyword.control
 (loop_sigil) @keyword.repeat
 (choice_sigil) @keyword.control
+(raw_sigil) @keyword
 (continuation) @keyword.operator
 (line_break) @string.escape
 (ellipsis) @punctuation.delimiter

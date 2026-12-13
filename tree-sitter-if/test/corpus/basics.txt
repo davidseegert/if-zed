@@ -203,3 +203,41 @@ Choices, parent vars, compound refs, and strings
       (protocol_tag)
       (hex_color)
       (protocol_close))))
+
+================================================================================
+Preformatted lines
+================================================================================
+|    [Library] -- [Hall]
+|           |
+|
+? = $gold 10
+    |!stillraw $gold
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (raw_line
+    (raw_sigil)
+    (punctuation)
+    (word)
+    (punctuation)
+    (punctuation)
+    (punctuation)
+    (punctuation)
+    (word)
+    (punctuation))
+  (raw_line
+    (raw_sigil)
+    (punctuation))
+  (raw_line
+    (raw_sigil))
+  (if_line
+    sigil: (if_sigil)
+    (operator)
+    (variable_ref)
+    (integer))
+  (raw_line
+    (raw_sigil)
+    (punctuation)
+    (word)
+    (variable_ref)))

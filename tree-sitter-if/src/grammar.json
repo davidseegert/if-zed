@@ -92,6 +92,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "raw_line"
+        },
+        {
+          "type": "SYMBOL",
           "name": "text_line"
         }
       ]
@@ -797,6 +801,77 @@
         }
       ]
     },
+    "raw_line": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "|"
+            },
+            "named": true,
+            "value": "raw_sigil"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_raw_tail"
+            }
+          }
+        ]
+      }
+    },
+    "_raw_tail": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "system_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "global_variable_ref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "temp_variable_ref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "variable_ref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "float"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "integer"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "'"
+          },
+          "named": true,
+          "value": "punctuation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "punctuation"
+        }
+      ]
+    },
     "text_line": {
       "type": "SEQ",
       "members": [
@@ -1487,6 +1562,10 @@
             },
             {
               "type": "STRING",
+              "value": "player_inventory_print"
+            },
+            {
+              "type": "STRING",
               "value": "object_move"
             },
             {
@@ -1496,6 +1575,26 @@
             {
               "type": "STRING",
               "value": "object_show"
+            },
+            {
+              "type": "STRING",
+              "value": "object_parent"
+            },
+            {
+              "type": "STRING",
+              "value": "object_inside"
+            },
+            {
+              "type": "STRING",
+              "value": "object_count"
+            },
+            {
+              "type": "STRING",
+              "value": "object_children_print"
+            },
+            {
+              "type": "STRING",
+              "value": "object_children"
             },
             {
               "type": "STRING",
@@ -1705,10 +1804,6 @@
         "content": {
           "type": "CHOICE",
           "members": [
-            {
-              "type": "STRING",
-              "value": "#command"
-            },
             {
               "type": "STRING",
               "value": "#_hidden"
@@ -2107,6 +2202,5 @@
   "precedences": [],
   "externals": [],
   "inline": [],
-  "supertypes": [],
-  "reserved": {}
+  "supertypes": []
 }

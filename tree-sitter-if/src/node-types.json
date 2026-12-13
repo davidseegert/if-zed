@@ -744,6 +744,53 @@
     }
   },
   {
+    "type": "raw_line",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "raw_sigil",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "script_line",
     "named": true,
     "fields": {
@@ -928,6 +975,10 @@
         },
         {
           "type": "protocol_line",
+          "named": true
+        },
+        {
+          "type": "raw_line",
           "named": true
         },
         {
@@ -1417,6 +1468,10 @@
   },
   {
     "type": "punctuation",
+    "named": true
+  },
+  {
+    "type": "raw_sigil",
     "named": true
   },
   {
