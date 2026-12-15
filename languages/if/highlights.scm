@@ -40,6 +40,11 @@
 (command_word) @function
 (command_placeholder) @variable.special
 
+; Word definitions (^ name)
+(word_sigil) @keyword
+(word_definition
+  name: (identifier) @function)
+
 ; Variable definitions ($ name val, & name val)
 (var_def_sigil) @keyword
 (variable_definition
@@ -57,6 +62,11 @@
 (room_ref) @constant
 (object_ref) @type
 (command_ref) @function
+(word_ref) @function.special
+(word_call) @function
+(room_word_call) @function
+(object_word_call) @function
+(room_object_word_call) @function
 (room_object_var_ref) @property
 (room_object_ref) @type
 (room_var_ref) @property

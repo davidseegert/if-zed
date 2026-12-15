@@ -9,6 +9,10 @@
     (command_placeholder)
   ]+ @name) @item
 
+(word_definition
+  sigil: (word_sigil) @context
+  name: (identifier) @name) @item
+
 (variable_definition
   sigil: (var_def_sigil) @context
   name: (identifier) @name) @item
