@@ -315,22 +315,15 @@ module.exports = grammar({
     special_constant: _ => token(prec(3, choice('ERROR', '_inventory'))),
 
     builtin_control: _ => token(prec(3, choice(
-      'goto', 'look', 'save', 'load', 'reset', 'quit', 'stack_clear', 'break', 'continue', 'return', 'call', 'word_of',
+      'goto', 'look', 'stack_clear', 'break', 'continue', 'return', 'call', 'word_of', 'reset', 'save', 'load', 'quit',
     ))),
 
     builtin_function: _ => token(prec(3, choice(
-      'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over',
-      'set', 'get', 'unset', 'exists', 'add', 'sub',
-      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory', 'player_inventory_print',
-      'room_name', 'object_name', 'current_room_name', 'current_object_name',
-      'object_move', 'object_hide', 'object_show', 'object_parent', 'object_inside', 'object_count', 'object_children_print', 'object_children', 'objects_here',
-      'ambiguous_objects',
-      'input', 'input_word', 'input_number', 'input_float', 'input_password',
-      'not', 'eq', 'and', 'or', 'and_all', 'and_n', 'or_all', 'or_n', 'random', 'mod', 'min', 'max', 'floor', 'abs', 'pick',
-      'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper',
-      'str_trim', 'str_starts_with', 'str_ends_with', 'str_split', 'to_number',
-      'mud_say', 'mud_emote', 'mud_whisper', 'mud_give', 'mud_online',
-      'mud_create_user', 'mud_login', 'mud_logout', 'mud_change_password', 'mud_change_username', 'mud_delete_user',
+      'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over', 'mod', 'min', 'max', 'floor', 'abs', 'pick', 'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper', 'str_trim', 'str_starts_with', 'str_ends_with', 'str_split', 'to_number',
+      'set', 'get', 'exists', 'unset',
+      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory_print', 'player_inventory', 'ambiguous_objects', 'object_move', 'object_parent', 'object_inside', 'object_count', 'object_children_print', 'object_children', 'objects_here', 'room_name', 'object_name', 'current_room_name', 'current_object_name', 'object_hide', 'object_show',
+      'not', 'and', 'or', 'and_all', 'or_all', 'and_n', 'or_n', 'random',
+      'mud_say', 'mud_emote', 'mud_give', 'mud_online', 'mud_whisper', 'mud_login', 'mud_create_user', 'mud_logout', 'mud_change_password', 'mud_delete_user', 'mud_change_username',
     ))),
 
     operator: _ => token(prec(2, choice(
