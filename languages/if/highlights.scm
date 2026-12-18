@@ -40,10 +40,12 @@
 (command_word) @function
 (command_placeholder) @variable.special
 
-; Word definitions (^ name)
+; Word definitions (^ name &a <number&b> ...)
 (word_sigil) @keyword
 (word_definition
   name: (identifier) @function)
+(word_param) @variable.special
+(word_variadic) @keyword.operator
 
 ; Variable definitions ($ name val, & name val)
 (var_def_sigil) @keyword

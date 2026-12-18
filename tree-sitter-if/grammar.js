@@ -98,12 +98,27 @@ module.exports = grammar({
       '>',
     )),
 
-    // ^ my_word
+    // ^ my_word &a <number&b> ...
     word_definition: $ => seq(
       field('sigil', alias('^', $.word_sigil)),
       field('name', $.identifier),
+      repeat($.word_param),
+      optional($.word_variadic),
       optional($.comment),
     ),
+
+    word_variadic: _ => '...',
+
+    word_param: _ => token(choice(
+      seq('&', NAME),
+      seq(
+        '<',
+        choice('number', 'integer', 'int', 'float', 'string', 'text', 'boolean', 'bool', 'room', 'object', 'word'),
+        '&',
+        NAME,
+        '>',
+      ),
+    )),
 
     // $ status "closed"  |  $ _prompt "> "  |  & turn 0
     variable_definition: $ => seq(
@@ -315,11 +330,11 @@ module.exports = grammar({
     special_constant: _ => token(prec(3, choice('ERROR', '_inventory'))),
 
     builtin_control: _ => token(prec(3, choice(
-      'goto', 'look', 'stack_clear', 'break', 'continue', 'return', 'call', 'word_of', 'reset', 'save', 'load', 'quit',
+      'goto', 'look', 'stack_clear', 'break', 'ai', 'continue', 'return', 'call', 'word_of', 'reset', 'save', 'load', 'quit',
     ))),
 
     builtin_function: _ => token(prec(3, choice(
-      'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over', 'mod', 'min', 'max', 'floor', 'abs', 'pick', 'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper', 'str_trim', 'str_starts_with', 'str_ends_with', 'str_split', 'to_number',
+      'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over', 'mod', 'min', 'max', 'floor', 'abs', 'time_ms', 'pick', 'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper', 'str_trim', 'str_starts_with', 'str_ends_with', 'str_split', 'to_number',
       'set', 'get', 'exists', 'unset',
       'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory_print', 'player_inventory', 'ambiguous_objects', 'object_move', 'object_parent', 'object_inside', 'object_count', 'object_children_print', 'object_children', 'objects_here', 'room_name', 'object_name', 'current_room_name', 'current_object_name', 'object_hide', 'object_show',
       'not', 'and', 'or', 'and_all', 'or_all', 'and_n', 'or_n', 'random',
