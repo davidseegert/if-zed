@@ -81,7 +81,7 @@ $ coins 10
     (command_word)
     (command_placeholder)
     (command_placeholder))
-  (protocol_line
+  (text_line
     (protocol_directive
       (protocol_open)
       (protocol_tag)
@@ -197,7 +197,7 @@ Choices, parent vars, compound refs, and strings
       (object_var_ref)))
   (text_line
     (room_object_var_ref))
-  (protocol_line
+  (text_line
     (protocol_directive
       (protocol_open)
       (protocol_tag)
@@ -241,3 +241,79 @@ Preformatted lines
     (punctuation)
     (word)
     (variable_ref)))
+
+================================================================================
+Inline protocol tags and typed placeholders
+================================================================================
+The door is <# red #>locked<# /red #>.
+<# bold #>Important<# /bold #> .. text
+<# state $cash $day &turn #>
+> <float&bet:0.5..$gold> Place your bet:
+> <password&pw> Password:
+! pay <number$amount:1..100> <word$method>
+^ weighted <number&factor> ...
+    : print &factor
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (text_line
+    (word)
+    (word)
+    (word)
+    (protocol_directive
+      (protocol_open)
+      (protocol_tag)
+      (protocol_close))
+    (word)
+    (protocol_directive
+      (protocol_open)
+      (protocol_tag)
+      (protocol_close))
+    (punctuation))
+  (text_line
+    (protocol_directive
+      (protocol_open)
+      (protocol_tag)
+      (protocol_close))
+    (word)
+    (protocol_directive
+      (protocol_open)
+      (protocol_tag)
+      (protocol_close))
+    (continuation)
+    (word))
+  (text_line
+    (protocol_directive
+      (protocol_open)
+      (protocol_tag)
+      (variable_ref)
+      (variable_ref)
+      (temp_variable_ref)
+      (protocol_close)))
+  (choice_prompt_line
+    (choice_sigil)
+    (command_placeholder)
+    (word)
+    (word)
+    (word)
+    (punctuation))
+  (choice_prompt_line
+    (choice_sigil)
+    (command_placeholder)
+    (word)
+    (punctuation))
+  (command_definition
+    (command_sigil)
+    (command_word)
+    (command_placeholder)
+    (command_placeholder))
+  (word_definition
+    (word_sigil)
+    (identifier)
+    (word_param)
+    (word_variadic))
+  (script_line
+    (script_sigil)
+    (builtin_function)
+    (temp_variable_ref)))

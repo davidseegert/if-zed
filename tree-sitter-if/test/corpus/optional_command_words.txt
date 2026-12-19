@@ -1,0 +1,58 @@
+================================================================================
+Optional command words
+================================================================================
+! hang <object$item>, up
+    Action.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command_definition
+    sigil: (command_sigil)
+    (command_word)
+    (command_placeholder)
+    (command_word))
+  (text_line
+    (word)
+    (punctuation)))
+
+================================================================================
+Anonymous remainder placeholders
+================================================================================
+! beckon <object$item> _
+    Action.
+! summon <object$item> on <text>
+    Summoned.
+! probe <object> <word> <number> <float>
+    Probed.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (command_definition
+    sigil: (command_sigil)
+    (command_word)
+    (command_placeholder)
+    (command_anonymous_placeholder))
+  (text_line
+    (word)
+    (punctuation))
+  (command_definition
+    sigil: (command_sigil)
+    (command_word)
+    (command_placeholder)
+    (command_word)
+    (command_placeholder))
+  (text_line
+    (word)
+    (punctuation))
+  (command_definition
+    sigil: (command_sigil)
+    (command_word)
+    (command_placeholder)
+    (command_placeholder)
+    (command_placeholder)
+    (command_placeholder))
+  (text_line
+    (word)
+    (punctuation)))

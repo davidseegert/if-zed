@@ -39,6 +39,7 @@
 (command_sigil) @keyword
 (command_word) @function
 (command_placeholder) @variable.special
+(command_anonymous_placeholder) @variable.special
 
 ; Word definitions (^ name &a <number&b> ...)
 (word_sigil) @keyword

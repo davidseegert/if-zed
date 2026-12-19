@@ -162,8 +162,12 @@
     },
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
+        {
+          "type": "command_anonymous_placeholder",
+          "named": true
+        },
         {
           "type": "command_placeholder",
           "named": true
@@ -805,25 +809,6 @@
     }
   },
   {
-    "type": "protocol_line",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "comment",
-          "named": true
-        },
-        {
-          "type": "protocol_directive",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "raw_line",
     "named": true,
     "fields": {},
@@ -1071,10 +1056,6 @@
         },
         {
           "type": "object_definition",
-          "named": true
-        },
-        {
-          "type": "protocol_line",
           "named": true
         },
         {
@@ -1524,6 +1505,10 @@
   },
   {
     "type": "choice_sigil",
+    "named": true
+  },
+  {
+    "type": "command_anonymous_placeholder",
     "named": true
   },
   {

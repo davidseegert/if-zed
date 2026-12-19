@@ -20,7 +20,6 @@ module.exports = grammar({
 
     _statement: $ => choice(
       $.comment,
-      $.protocol_line,
       $.object_definition,
       $.command_definition,
       $.word_definition,
@@ -37,11 +36,6 @@ module.exports = grammar({
     comment: _ => token(prec(10, /'[^\r\n]*/)),
 
     // <# show_canvas 1024 768 #>
-    protocol_line: $ => seq(
-      $.protocol_directive,
-      optional($.comment),
-    ),
-
     protocol_directive: $ => seq(
       alias('<#', $.protocol_open),
       optional($.protocol_tag),
@@ -80,22 +74,37 @@ module.exports = grammar({
       optional($.comment),
     ),
 
-    // ! give <word$item> to <word$target>
+    // ! give <word$item> to <word$target>, politely _
     command_definition: $ => seq(
       field('sigil', alias('!', $.command_sigil)),
-      repeat(choice(
+      repeat1(choice(
         $.command_placeholder,
+        $.command_anonymous_placeholder,
         alias($.identifier, $.command_word),
+      )),
+      optional(seq(
+        ',',
+        repeat1(choice(
+          $.command_placeholder,
+          $.command_anonymous_placeholder,
+          alias($.identifier, $.command_word),
+        )),
       )),
       optional($.comment),
     ),
 
-    command_placeholder: _ => token(seq(
-      '<',
-      choice('number', 'word', 'object', 'text'),
-      '$',
-      NAME,
-      '>',
+    command_anonymous_placeholder: _ => token(prec(10, '_')),
+
+    command_placeholder: _ => token(choice(
+      seq(
+        '<',
+        choice('text', 'word', 'number', 'float', 'password', 'object'),
+        choice('$$', '$', '&'),
+        NAME,
+        optional(seq(':', /[^\s<>]+/)),
+        '>',
+      ),
+      seq('<', choice('text', 'word', 'number', 'float', 'object'), '>'),
     )),
 
     // ^ my_word &a <number&b> ...
@@ -198,6 +207,7 @@ module.exports = grammar({
     ),
 
     _text_head: $ => choice(
+      $.protocol_directive,
       $.string,
       $.command_placeholder,
       $.line_break,
