@@ -40,7 +40,7 @@ $ coins 10
 @ öllampe, lampe < Lichtquelle
     Eine Öllampe.
     ! size <number$x> <number$y>
-        [[SHOW_CANVAS $x $y]]
+        <# show_canvas $x $y #>
         ? >= $$coins 2
             : set $$coins - 2 $$coins
             : player_take @öllampe
@@ -165,7 +165,7 @@ Choices, parent vars, compound refs, and strings
   2 Right
     : set ..$test1 "Done: $name $_room @chest$locked"
     #hall@chest$locked
-    [[CLEAR_CANVAS #0a6ed2ff]]
+    <# clear_canvas #0a6ed2ff #>
 
 --------------------------------------------------------------------------------
 

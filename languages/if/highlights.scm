@@ -5,7 +5,7 @@
 (string) @string
 (escape_sequence) @string.escape
 
-; Multimedia protocol tags [[SHOW_CANVAS ...]]
+; Multimedia protocol tags <# show_canvas ... #>
 (protocol_open) @punctuation.bracket
 (protocol_close) @punctuation.bracket
 (protocol_tag) @attribute

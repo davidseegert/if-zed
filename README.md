@@ -4,9 +4,9 @@ Syntax highlighting, bracket matching, outline symbols, and indentation rules fo
 
 ## Features
 
-- **Tree-sitter Grammar (`tree-sitter-if`)**: Line-oriented parser covering `'` comments, `@` objects and `< parent` inheritance, `!` commands with `<number$x>`/`<word$x>` placeholders, `:`/`:;` stack scripts, `?`/`~` conditionals, `%` loops, `>` choices, `$`/`$$`/`&` variables, compound refs (`#room@obj$var`), `..` continuations, and `[[...]]` multimedia tags.
+- **Tree-sitter Grammar (`tree-sitter-if`)**: Line-oriented parser covering `'` comments, `@` objects and `< parent` inheritance, `!` commands with `<number$x>`/`<word$x>` placeholders, `:`/`:;` stack scripts, `?`/`~` conditionals, `%` loops, `>` choices, `$`/`$$`/`&` variables, compound refs (`#room@obj$var`), `..` continuations, and `<# ... #>` multimedia tags.
 - **Unicode Identifiers**: Supports non-ASCII room, object, and command names (such as German umlauts).
-- **Document Outline & Brackets**: Lists objects, commands, and variable declarations in Zed's symbol outline (`Cmd-Shift-O`) and highlights matching quotes and `[[...]]` tags.
+- **Document Outline & Brackets**: Lists objects, commands, and variable declarations in Zed's symbol outline (`Cmd-Shift-O`) and highlights matching quotes and `<# ... #>` tags.
 
 ## Install Locally in Zed
 

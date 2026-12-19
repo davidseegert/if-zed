@@ -36,20 +36,20 @@ module.exports = grammar({
 
     comment: _ => token(prec(10, /'[^\r\n]*/)),
 
-    // [[SHOW_CANVAS 1024 768]]
+    // <# show_canvas 1024 768 #>
     protocol_line: $ => seq(
       $.protocol_directive,
       optional($.comment),
     ),
 
     protocol_directive: $ => seq(
-      alias('[[', $.protocol_open),
+      alias('<#', $.protocol_open),
       optional($.protocol_tag),
       repeat($._protocol_arg),
-      alias(']]', $.protocol_close),
+      alias('#>', $.protocol_close),
     ),
 
-    protocol_tag: _ => token(/[A-Z][A-Z0-9_]*/),
+    protocol_tag: _ => token(/\/?[A-Za-z][A-Za-z0-9_]*/),
 
     _protocol_arg: $ => choice(
       $.string,
@@ -60,7 +60,7 @@ module.exports = grammar({
       $.variable_ref,
       $.float,
       $.integer,
-      alias(/[^\s\]\r\n"$&#@]+/, $.protocol_arg),
+      alias(/[^\s\r\n"$&#@<>]+/, $.protocol_arg),
     ),
 
     hex_color: _ => token(/#[0-9a-fA-F]{3,8}/),

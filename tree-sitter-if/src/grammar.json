@@ -68,6 +68,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "word_definition"
+        },
+        {
+          "type": "SYMBOL",
           "name": "variable_definition"
         },
         {
@@ -139,7 +143,7 @@
           "type": "ALIAS",
           "content": {
             "type": "STRING",
-            "value": "[["
+            "value": "<#"
           },
           "named": true,
           "value": "protocol_open"
@@ -167,7 +171,7 @@
           "type": "ALIAS",
           "content": {
             "type": "STRING",
-            "value": "]]"
+            "value": "#>"
           },
           "named": true,
           "value": "protocol_close"
@@ -178,7 +182,7 @@
       "type": "TOKEN",
       "content": {
         "type": "PATTERN",
-        "value": "[A-Z][A-Z0-9_]*"
+        "value": "\\/?[A-Za-z][A-Za-z0-9_]*"
       }
     },
     "_protocol_arg": {
@@ -220,7 +224,7 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
-            "value": "[^\\s\\]\\r\\n\"$&#@]+"
+            "value": "[^\\s\\r\\n\"$&#@<>]+"
           },
           "named": true,
           "value": "protocol_arg"
@@ -449,6 +453,158 @@
           {
             "type": "STRING",
             "value": ">"
+          }
+        ]
+      }
+    },
+    "word_definition": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "sigil",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "^"
+            },
+            "named": true,
+            "value": "word_sigil"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "word_param"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "word_variadic"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "comment"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "word_variadic": {
+      "type": "STRING",
+      "value": "..."
+    },
+    "word_param": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "&"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[\\p{L}\\p{N}_]+"
+              }
+            ]
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "<"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "number"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "integer"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "int"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "float"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "string"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "text"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "boolean"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "bool"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "room"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "object"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "word"
+                  }
+                ]
+              },
+              {
+                "type": "STRING",
+                "value": "&"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[\\p{L}\\p{N}_]+"
+              },
+              {
+                "type": "STRING",
+                "value": ">"
+              }
+            ]
           }
         ]
       }
@@ -945,6 +1101,26 @@
         },
         {
           "type": "SYMBOL",
+          "name": "word_ref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "room_object_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "room_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "object_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word_call"
+        },
+        {
+          "type": "SYMBOL",
           "name": "room_object_var_ref"
         },
         {
@@ -1055,6 +1231,26 @@
         {
           "type": "SYMBOL",
           "name": "system_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word_ref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "room_object_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "room_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "object_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word_call"
         },
         {
           "type": "SYMBOL",
@@ -1172,6 +1368,26 @@
         {
           "type": "SYMBOL",
           "name": "system_variable"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word_ref"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "room_object_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "room_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "object_word_call"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "word_call"
         },
         {
           "type": "SYMBOL",
@@ -1454,22 +1670,6 @@
             },
             {
               "type": "STRING",
-              "value": "save"
-            },
-            {
-              "type": "STRING",
-              "value": "load"
-            },
-            {
-              "type": "STRING",
-              "value": "reset"
-            },
-            {
-              "type": "STRING",
-              "value": "quit"
-            },
-            {
-              "type": "STRING",
               "value": "stack_clear"
             },
             {
@@ -1478,11 +1678,39 @@
             },
             {
               "type": "STRING",
+              "value": "ai"
+            },
+            {
+              "type": "STRING",
               "value": "continue"
             },
             {
               "type": "STRING",
               "value": "return"
+            },
+            {
+              "type": "STRING",
+              "value": "call"
+            },
+            {
+              "type": "STRING",
+              "value": "word_of"
+            },
+            {
+              "type": "STRING",
+              "value": "reset"
+            },
+            {
+              "type": "STRING",
+              "value": "save"
+            },
+            {
+              "type": "STRING",
+              "value": "load"
+            },
+            {
+              "type": "STRING",
+              "value": "quit"
             }
           ]
         }
@@ -1526,162 +1754,6 @@
             },
             {
               "type": "STRING",
-              "value": "set"
-            },
-            {
-              "type": "STRING",
-              "value": "get"
-            },
-            {
-              "type": "STRING",
-              "value": "unset"
-            },
-            {
-              "type": "STRING",
-              "value": "add"
-            },
-            {
-              "type": "STRING",
-              "value": "sub"
-            },
-            {
-              "type": "STRING",
-              "value": "player_take"
-            },
-            {
-              "type": "STRING",
-              "value": "player_drop"
-            },
-            {
-              "type": "STRING",
-              "value": "player_use"
-            },
-            {
-              "type": "STRING",
-              "value": "player_has"
-            },
-            {
-              "type": "STRING",
-              "value": "player_inventory"
-            },
-            {
-              "type": "STRING",
-              "value": "player_inventory_print"
-            },
-            {
-              "type": "STRING",
-              "value": "room_name"
-            },
-            {
-              "type": "STRING",
-              "value": "object_name"
-            },
-            {
-              "type": "STRING",
-              "value": "current_room_name"
-            },
-            {
-              "type": "STRING",
-              "value": "current_object_name"
-            },
-            {
-              "type": "STRING",
-              "value": "object_move"
-            },
-            {
-              "type": "STRING",
-              "value": "object_hide"
-            },
-            {
-              "type": "STRING",
-              "value": "object_show"
-            },
-            {
-              "type": "STRING",
-              "value": "object_parent"
-            },
-            {
-              "type": "STRING",
-              "value": "object_inside"
-            },
-            {
-              "type": "STRING",
-              "value": "object_count"
-            },
-            {
-              "type": "STRING",
-              "value": "object_children_print"
-            },
-            {
-              "type": "STRING",
-              "value": "object_children"
-            },
-            {
-              "type": "STRING",
-              "value": "objects_here"
-            },
-            {
-              "type": "STRING",
-              "value": "ambiguous_objects"
-            },
-            {
-              "type": "STRING",
-              "value": "input"
-            },
-            {
-              "type": "STRING",
-              "value": "input_word"
-            },
-            {
-              "type": "STRING",
-              "value": "input_number"
-            },
-            {
-              "type": "STRING",
-              "value": "input_float"
-            },
-            {
-              "type": "STRING",
-              "value": "input_password"
-            },
-            {
-              "type": "STRING",
-              "value": "not"
-            },
-            {
-              "type": "STRING",
-              "value": "eq"
-            },
-            {
-              "type": "STRING",
-              "value": "and"
-            },
-            {
-              "type": "STRING",
-              "value": "or"
-            },
-            {
-              "type": "STRING",
-              "value": "and_all"
-            },
-            {
-              "type": "STRING",
-              "value": "and_n"
-            },
-            {
-              "type": "STRING",
-              "value": "or_all"
-            },
-            {
-              "type": "STRING",
-              "value": "or_n"
-            },
-            {
-              "type": "STRING",
-              "value": "random"
-            },
-            {
-              "type": "STRING",
               "value": "mod"
             },
             {
@@ -1699,6 +1771,10 @@
             {
               "type": "STRING",
               "value": "abs"
+            },
+            {
+              "type": "STRING",
+              "value": "time_ms"
             },
             {
               "type": "STRING",
@@ -1746,15 +1822,139 @@
             },
             {
               "type": "STRING",
+              "value": "set"
+            },
+            {
+              "type": "STRING",
+              "value": "get"
+            },
+            {
+              "type": "STRING",
+              "value": "exists"
+            },
+            {
+              "type": "STRING",
+              "value": "unset"
+            },
+            {
+              "type": "STRING",
+              "value": "player_take"
+            },
+            {
+              "type": "STRING",
+              "value": "player_drop"
+            },
+            {
+              "type": "STRING",
+              "value": "player_use"
+            },
+            {
+              "type": "STRING",
+              "value": "player_has"
+            },
+            {
+              "type": "STRING",
+              "value": "player_inventory_print"
+            },
+            {
+              "type": "STRING",
+              "value": "player_inventory"
+            },
+            {
+              "type": "STRING",
+              "value": "ambiguous_objects"
+            },
+            {
+              "type": "STRING",
+              "value": "object_move"
+            },
+            {
+              "type": "STRING",
+              "value": "object_parent"
+            },
+            {
+              "type": "STRING",
+              "value": "object_inside"
+            },
+            {
+              "type": "STRING",
+              "value": "object_count"
+            },
+            {
+              "type": "STRING",
+              "value": "object_children_print"
+            },
+            {
+              "type": "STRING",
+              "value": "object_children"
+            },
+            {
+              "type": "STRING",
+              "value": "objects_here"
+            },
+            {
+              "type": "STRING",
+              "value": "room_name"
+            },
+            {
+              "type": "STRING",
+              "value": "object_name"
+            },
+            {
+              "type": "STRING",
+              "value": "current_room_name"
+            },
+            {
+              "type": "STRING",
+              "value": "current_object_name"
+            },
+            {
+              "type": "STRING",
+              "value": "object_hide"
+            },
+            {
+              "type": "STRING",
+              "value": "object_show"
+            },
+            {
+              "type": "STRING",
+              "value": "not"
+            },
+            {
+              "type": "STRING",
+              "value": "and"
+            },
+            {
+              "type": "STRING",
+              "value": "or"
+            },
+            {
+              "type": "STRING",
+              "value": "and_all"
+            },
+            {
+              "type": "STRING",
+              "value": "or_all"
+            },
+            {
+              "type": "STRING",
+              "value": "and_n"
+            },
+            {
+              "type": "STRING",
+              "value": "or_n"
+            },
+            {
+              "type": "STRING",
+              "value": "random"
+            },
+            {
+              "type": "STRING",
               "value": "mud_say"
             },
             {
               "type": "STRING",
               "value": "mud_emote"
-            },
-            {
-              "type": "STRING",
-              "value": "mud_whisper"
             },
             {
               "type": "STRING",
@@ -1766,11 +1966,15 @@
             },
             {
               "type": "STRING",
-              "value": "mud_create_user"
+              "value": "mud_whisper"
             },
             {
               "type": "STRING",
               "value": "mud_login"
+            },
+            {
+              "type": "STRING",
+              "value": "mud_create_user"
             },
             {
               "type": "STRING",
@@ -1782,11 +1986,11 @@
             },
             {
               "type": "STRING",
-              "value": "mud_change_username"
+              "value": "mud_delete_user"
             },
             {
               "type": "STRING",
-              "value": "mud_delete_user"
+              "value": "mud_change_username"
             }
           ]
         }
@@ -1868,6 +2072,227 @@
                   "value": "[\\p{L}\\p{N}_]*"
                 }
               ]
+            }
+          ]
+        }
+      }
+    },
+    "word_ref": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 7,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "~"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "#"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "@@?"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "^"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "#"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "^"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "@@?"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "^"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    }
+                  ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "PATTERN",
+                      "value": "\\^\\^?"
+                    },
+                    {
+                      "type": "PATTERN",
+                      "value": "[\\p{L}\\p{N}_]+"
+                    }
+                  ]
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[\\p{L}\\p{N}_]+"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "room_object_word_call": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 6,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "#"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
+            },
+            {
+              "type": "PATTERN",
+              "value": "@@?"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
+            },
+            {
+              "type": "STRING",
+              "value": "^"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
+            }
+          ]
+        }
+      }
+    },
+    "room_word_call": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 5,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "#"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
+            },
+            {
+              "type": "STRING",
+              "value": "^"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
+            }
+          ]
+        }
+      }
+    },
+    "object_word_call": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 5,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "@@?"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
+            },
+            {
+              "type": "STRING",
+              "value": "^"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
+            }
+          ]
+        }
+      }
+    },
+    "word_call": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 4,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "\\^\\^?"
+            },
+            {
+              "type": "PATTERN",
+              "value": "[\\p{L}\\p{N}_]+"
             }
           ]
         }

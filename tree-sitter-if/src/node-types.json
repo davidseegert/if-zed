@@ -71,6 +71,10 @@
           "named": true
         },
         {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
           "type": "parent_variable_ref",
           "named": true
         },
@@ -91,11 +95,19 @@
           "named": true
         },
         {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
           "type": "room_ref",
           "named": true
         },
         {
           "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
           "named": true
         },
         {
@@ -120,6 +132,14 @@
         },
         {
           "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
           "named": true
         }
       ]
@@ -247,6 +267,10 @@
           "named": true
         },
         {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
           "type": "operator",
           "named": true
         },
@@ -271,11 +295,19 @@
           "named": true
         },
         {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
           "type": "room_ref",
           "named": true
         },
         {
           "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
           "named": true
         },
         {
@@ -304,6 +336,14 @@
         },
         {
           "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
           "named": true
         }
       ]
@@ -393,6 +433,10 @@
           "named": true
         },
         {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
           "type": "operator",
           "named": true
         },
@@ -417,11 +461,19 @@
           "named": true
         },
         {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
           "type": "room_ref",
           "named": true
         },
         {
           "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
           "named": true
         },
         {
@@ -450,6 +502,14 @@
         },
         {
           "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
           "named": true
         }
       ]
@@ -549,6 +609,10 @@
           "named": true
         },
         {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
           "type": "operator",
           "named": true
         },
@@ -573,11 +637,19 @@
           "named": true
         },
         {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
           "type": "room_ref",
           "named": true
         },
         {
           "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
           "named": true
         },
         {
@@ -606,6 +678,14 @@
         },
         {
           "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
           "named": true
         }
       ]
@@ -874,6 +954,10 @@
           "named": true
         },
         {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
           "type": "operator",
           "named": true
         },
@@ -898,11 +982,19 @@
           "named": true
         },
         {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
           "type": "room_ref",
           "named": true
         },
         {
           "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
           "named": true
         },
         {
@@ -931,6 +1023,14 @@
         },
         {
           "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
           "named": true
         }
       ]
@@ -991,6 +1091,10 @@
         },
         {
           "type": "variable_definition",
+          "named": true
+        },
+        {
+          "type": "word_definition",
           "named": true
         }
       ]
@@ -1104,6 +1208,10 @@
           "named": true
         },
         {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
           "type": "parent_variable_ref",
           "named": true
         },
@@ -1124,11 +1232,19 @@
           "named": true
         },
         {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
           "type": "room_ref",
           "named": true
         },
         {
           "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
           "named": true
         },
         {
@@ -1153,6 +1269,14 @@
         },
         {
           "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
           "named": true
         }
       ]
@@ -1252,6 +1376,10 @@
           "named": true
         },
         {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
           "type": "operator",
           "named": true
         },
@@ -1276,11 +1404,19 @@
           "named": true
         },
         {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
           "type": "room_ref",
           "named": true
         },
         {
           "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
           "named": true
         },
         {
@@ -1309,6 +1445,58 @@
         },
         {
           "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "word_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "sigil": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "word_sigil",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "word_param",
+          "named": true
+        },
+        {
+          "type": "word_variadic",
           "named": true
         }
       ]
@@ -1439,6 +1627,10 @@
     "named": true
   },
   {
+    "type": "object_word_call",
+    "named": true
+  },
+  {
     "type": "operator",
     "named": true
   },
@@ -1483,11 +1675,19 @@
     "named": true
   },
   {
+    "type": "room_object_word_call",
+    "named": true
+  },
+  {
     "type": "room_ref",
     "named": true
   },
   {
     "type": "room_var_ref",
+    "named": true
+  },
+  {
+    "type": "room_word_call",
     "named": true
   },
   {
@@ -1524,6 +1724,26 @@
   },
   {
     "type": "word",
+    "named": true
+  },
+  {
+    "type": "word_call",
+    "named": true
+  },
+  {
+    "type": "word_param",
+    "named": true
+  },
+  {
+    "type": "word_ref",
+    "named": true
+  },
+  {
+    "type": "word_sigil",
+    "named": true
+  },
+  {
+    "type": "word_variadic",
     "named": true
   }
 ]
