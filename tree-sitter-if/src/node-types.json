@@ -354,6 +354,172 @@
     }
   },
   {
+    "type": "expect_directive",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "test_keyword",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "builtin_control",
+          "named": true
+        },
+        {
+          "type": "builtin_function",
+          "named": true
+        },
+        {
+          "type": "command_placeholder",
+          "named": true
+        },
+        {
+          "type": "command_ref",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "continuation",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "global_variable_ref",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "line_break",
+          "named": true
+        },
+        {
+          "type": "numeric_range",
+          "named": true
+        },
+        {
+          "type": "object_cmd_ref",
+          "named": true
+        },
+        {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
+          "type": "object_word_call",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parent_variable_ref",
+          "named": true
+        },
+        {
+          "type": "protocol_directive",
+          "named": true
+        },
+        {
+          "type": "punctuation",
+          "named": true
+        },
+        {
+          "type": "room_object_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_object_word_call",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_word_call",
+          "named": true
+        },
+        {
+          "type": "special_constant",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "system_variable",
+          "named": true
+        },
+        {
+          "type": "temp_variable_ref",
+          "named": true
+        },
+        {
+          "type": "var_object_ref",
+          "named": true
+        },
+        {
+          "type": "variable_ref",
+          "named": true
+        },
+        {
+          "type": "word",
+          "named": true
+        },
+        {
+          "type": "word_call",
+          "named": true
+        },
+        {
+          "type": "word_ref",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "if_line",
     "named": true,
     "fields": {
@@ -517,6 +683,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "input_directive",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "test_keyword",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "test_text",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -750,6 +942,32 @@
     }
   },
   {
+    "type": "output_directive",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "test_keyword",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "test_text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "protocol_directive",
     "named": true,
     "fields": {},
@@ -774,6 +992,14 @@
           "named": true
         },
         {
+          "type": "object_ref",
+          "named": true
+        },
+        {
+          "type": "object_var_ref",
+          "named": true
+        },
+        {
           "type": "protocol_arg",
           "named": true
         },
@@ -787,6 +1013,18 @@
         },
         {
           "type": "protocol_tag",
+          "named": true
+        },
+        {
+          "type": "room_object_var_ref",
+          "named": true
+        },
+        {
+          "type": "room_ref",
+          "named": true
+        },
+        {
+          "type": "room_var_ref",
           "named": true
         },
         {
@@ -1047,7 +1285,15 @@
           "named": true
         },
         {
+          "type": "expect_directive",
+          "named": true
+        },
+        {
           "type": "if_line",
+          "named": true
+        },
+        {
+          "type": "input_directive",
           "named": true
         },
         {
@@ -1059,11 +1305,19 @@
           "named": true
         },
         {
+          "type": "output_directive",
+          "named": true
+        },
+        {
           "type": "raw_line",
           "named": true
         },
         {
           "type": "script_line",
+          "named": true
+        },
+        {
+          "type": "test_definition",
           "named": true
         },
         {
@@ -1127,6 +1381,42 @@
         }
       ]
     }
+  },
+  {
+    "type": "test_definition",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "test_keyword",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "test_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "test_name",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "test_text",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "text_line",
@@ -1693,6 +1983,10 @@
   },
   {
     "type": "temp_variable_ref",
+    "named": true
+  },
+  {
+    "type": "test_keyword",
     "named": true
   },
   {

@@ -7,7 +7,8 @@
       "title": "Interactive Fiction",
       "scope": "source.if",
       "file-types": [
-        "if"
+        "if",
+        "iftest"
       ],
       "highlights": [
         "../languages/if/highlights.scm"

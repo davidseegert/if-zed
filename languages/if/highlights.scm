@@ -23,6 +23,12 @@
 (line_break) @string.escape
 (ellipsis) @punctuation.delimiter
 
+; Story test directives (.iftest)
+(test_keyword) @keyword
+(test_definition
+  name: (test_name) @function)
+(test_text) @string.special
+
 ; Built-in words
 (builtin_control) @keyword
 (builtin_function) @function.builtin

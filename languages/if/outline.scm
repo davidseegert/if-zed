@@ -16,3 +16,7 @@
 (variable_definition
   sigil: (var_def_sigil) @context
   name: (identifier) @name) @item
+
+(test_definition
+  keyword: (test_keyword) @context
+  name: (test_name) @name) @item

@@ -30,10 +30,43 @@ module.exports = grammar({
       $.loop_line,
       $.choice_prompt_line,
       $.raw_line,
+      $.test_definition,
+      $.input_directive,
+      $.output_directive,
+      $.expect_directive,
       $.text_line,
     ),
 
     comment: _ => token(prec(10, /'[^\r\n]*/)),
+
+    // Story test directives (.iftest files)
+    // TEST ada_bread_job
+    test_definition: $ => seq(
+      field('keyword', alias(token(prec(2, /[Tt][Ee][Ss][Tt]/)), $.test_keyword)),
+      optional(field('name', $.test_name)),
+    ),
+
+    // INPUT give bread to ada
+    input_directive: $ => seq(
+      field('keyword', alias(token(prec(2, /[Ii][Nn][Pp][Uu][Tt]/)), $.test_keyword)),
+      optional(field('text', $.test_text)),
+    ),
+
+    // OUTPUT Tomas job done
+    output_directive: $ => seq(
+      field('keyword', alias(token(prec(2, /[Oo][Uu][Tt][Pp][Uu][Tt]/)), $.test_keyword)),
+      optional(field('text', $.test_text)),
+    ),
+
+    // EXPECT = 12 $$gold
+    expect_directive: $ => seq(
+      field('keyword', alias(token(prec(2, /[Ee][Xx][Pp][Ee][Cc][Tt]/)), $.test_keyword)),
+      repeat($._script_token),
+      optional($.comment),
+    ),
+
+    test_name: _ => token(/[^\s\r\n](?:[^\r\n]*[^\s\r\n])?/),
+    test_text: _ => token(/[^\s\r\n](?:[^\r\n]*[^\s\r\n])?/),
 
     // <# show_canvas 1024 768 #>
     protocol_directive: $ => seq(
@@ -47,17 +80,22 @@ module.exports = grammar({
 
     _protocol_arg: $ => choice(
       $.string,
-      $.hex_color,
       $.system_variable,
+      $.room_object_var_ref,
+      $.object_var_ref,
+      $.room_var_ref,
       $.global_variable_ref,
       $.temp_variable_ref,
       $.variable_ref,
+      $.hex_color,
+      $.room_ref,
+      $.object_ref,
       $.float,
       $.integer,
       alias(/[^\s\r\n"$&#@<>]+/, $.protocol_arg),
     ),
 
-    hex_color: _ => token(/#[0-9a-fA-F]{3,8}/),
+    hex_color: _ => token(prec(4, /#[0-9a-fA-F]{3,8}/)),
 
     // @ chest, wooden box < container
     object_definition: $ => seq(
@@ -85,6 +123,7 @@ module.exports = grammar({
       optional(seq(
         ',',
         repeat1(choice(
+          ',',
           $.command_placeholder,
           $.command_anonymous_placeholder,
           alias($.identifier, $.command_word),
@@ -346,7 +385,7 @@ module.exports = grammar({
     builtin_function: _ => token(prec(3, choice(
       'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over', 'mod', 'min', 'max', 'floor', 'abs', 'time_ms', 'pick', 'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper', 'str_trim', 'str_starts_with', 'str_ends_with', 'str_split', 'to_number',
       'set', 'get', 'exists', 'unset',
-      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory_print', 'player_inventory', 'ambiguous_objects', 'object_move', 'object_parent', 'object_inside', 'object_count', 'object_children_print', 'object_children', 'objects_here', 'room_name', 'object_name', 'current_room_name', 'current_object_name', 'object_hide', 'object_show',
+      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory_print', 'player_inventory', 'ambiguous_objects', 'object_move', 'object_parent', 'object_inside', 'object_count', 'object_children_print', 'object_children', 'objects_here', 'object_moved', 'object_describe', 'room_name', 'object_name', 'current_room_name', 'current_object_name', 'object_hide', 'object_show',
       'not', 'and', 'or', 'and_all', 'or_all', 'and_n', 'or_n', 'random',
       'mud_say', 'mud_emote', 'mud_give', 'mud_online', 'mud_whisper', 'mud_login', 'mud_create_user', 'mud_logout', 'mud_change_password', 'mud_delete_user', 'mud_change_username',
     ))),

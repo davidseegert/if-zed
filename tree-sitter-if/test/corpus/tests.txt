@@ -1,0 +1,93 @@
+================================================================================
+Story test directives (.iftest)
+================================================================================
+' fixture comment
+TEST ada_bread_job
+    : set $$gold 0
+    : player_take @bread
+    : goto #widow_light
+    INPUT give bread to ada
+    OUTPUT Tomas job done
+    EXPECT = 1 $$job_stage
+    EXPECT = 12 $$gold
+    ? player_has @bread
+        INPUT nimm brot
+        OUTPUT genommen
+    ~
+        OUTPUT nichts da
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (test_definition
+    keyword: (test_keyword)
+    name: (test_name))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (global_variable_ref)
+    (integer))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_function)
+    (object_ref))
+  (script_line
+    sigil: (script_sigil)
+    (builtin_control)
+    (room_ref))
+  (input_directive
+    keyword: (test_keyword)
+    text: (test_text))
+  (output_directive
+    keyword: (test_keyword)
+    text: (test_text))
+  (expect_directive
+    keyword: (test_keyword)
+    (operator)
+    (integer)
+    (global_variable_ref))
+  (expect_directive
+    keyword: (test_keyword)
+    (operator)
+    (integer)
+    (global_variable_ref))
+  (if_line
+    sigil: (if_sigil)
+    (builtin_function)
+    (object_ref))
+  (input_directive
+    keyword: (test_keyword)
+    text: (test_text))
+  (output_directive
+    keyword: (test_keyword)
+    text: (test_text))
+  (else_line
+    sigil: (else_sigil))
+  (output_directive
+    keyword: (test_keyword)
+    text: (test_text)))
+
+================================================================================
+Case-insensitive test directives
+================================================================================
+test lower_case
+    input look
+    output Hall
+    expect true
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (test_definition
+    keyword: (test_keyword)
+    name: (test_name))
+  (input_directive
+    keyword: (test_keyword)
+    text: (test_text))
+  (output_directive
+    keyword: (test_keyword)
+    text: (test_text))
+  (expect_directive
+    keyword: (test_keyword)
+    (boolean)))

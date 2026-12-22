@@ -1,6 +1,6 @@
 name = "Interactive Fiction"
 grammar = "if"
-path_suffixes = ["if"]
+path_suffixes = ["if", "iftest"]
 line_comments = ["' "]
 tab_size = 4
 hard_tabs = false

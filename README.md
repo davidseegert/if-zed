@@ -1,10 +1,11 @@
-# Interactive Fiction (`.if`) Zed Extension
+# Interactive Fiction (`.if`, `.iftest`) Zed Extension
 
-Syntax highlighting, bracket matching, outline symbols, and indentation rules for Interactive Fiction (`.if`) projects in Zed.
+Syntax highlighting, bracket matching, outline symbols, and indentation rules for Interactive Fiction (`.if`) projects and story tests (`.iftest`) in Zed.
 
 ## Features
 
 - **Tree-sitter Grammar (`tree-sitter-if`)**: Line-oriented parser covering `'` comments, `@` objects and `< parent` inheritance, `!` commands with `<number$x>`/`<word$x>` placeholders, `:`/`:;` stack scripts, `?`/`~` conditionals, `%` loops, `>` choices, `$`/`$$`/`&` variables, compound refs (`#room@obj$var`), `..` continuations, and `<# ... #>` multimedia tags.
+- **Story Tests (`.iftest`)**: Recognizes `TEST`, `INPUT`, `OUTPUT`, and `EXPECT` directives alongside the regular `.if` script syntax used by test arrange blocks.
 - **Unicode Identifiers**: Supports non-ASCII room, object, and command names (such as German umlauts).
 - **Document Outline & Brackets**: Lists objects, commands, and variable declarations in Zed's symbol outline (`Cmd-Shift-O`) and highlights matching quotes and `<# ... #>` tags.
 
@@ -33,7 +34,7 @@ When you update `tree-sitter-if`, commit the generated `tree-sitter-if/src/` fil
 | [**if-lang**](https://github.com/davidseegert/if-lang) | Core Interactive Fiction (`.if`) engine, compilers (C, JS, Z-code, Glulx, WASM), CLI/Web/MUD servers, linter, and LSP |
 | [**if-demos**](https://github.com/davidseegert/if-demos) | Playable demo games built with IF (Kontor, Duskhollow, Batavia, Neon Rain, Rabenstein, Visual Novel, Shadow of Eldermere) |
 | [**if-ai**](https://github.com/davidseegert/if-ai) | Optional zero-dependency AI intent-resolution sidecar for native `if-lang` hosts |
-| [**if-vscode**](https://github.com/davidseegert/if-vscode) | VS Code extension with syntax highlighting and bundled `if-lsp` language server |
+| [**if-vscode**](https://github.com/davidseegert/if-vscode) | VS Code extension with syntax highlighting and `if-lsp` language server support |
 | [**if-zed**](https://github.com/davidseegert/if-zed) | Zed editor extension with tree-sitter grammar and syntax highlighting |
 | [**if-skills**](https://github.com/davidseegert/if-skills) | Agent / LLM skills for authoring `.if` games and contributing to the engine |
 | [**if-website**](https://github.com/davidseegert/if-website) | Documentation website ([if-lang.org](https://if-lang.org/)) |
