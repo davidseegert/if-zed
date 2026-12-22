@@ -8,5 +8,5 @@ repository = "https://github.com/davidseegert/if-zed"
 
 [grammars.if]
 repository = "https://github.com/davidseegert/if-zed"
-rev = "34773dc6a0fe0ebef72c24cddc86f7239eafa010"
+rev = "20f65c6957223b5f6c8f805f6f4a249511bd7cd1"
 path = "tree-sitter-if"
