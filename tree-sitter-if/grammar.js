@@ -97,9 +97,9 @@ module.exports = grammar({
 
     hex_color: _ => token(prec(4, /#[0-9a-fA-F]{3,8}/)),
 
-    // @ chest, wooden box < container
+    // @ chest, wooden box < container  |  @* crown
     object_definition: $ => seq(
-      field('sigil', alias(token(seq(/@@?/, /[ \t]+/)), $.object_sigil)),
+      field('sigil', alias(token(seq(/@@?|@\*/, /[ \t]+/)), $.object_sigil)),
       field('name', $.identifier),
       optional(seq(
         ',',
@@ -168,9 +168,9 @@ module.exports = grammar({
       ),
     )),
 
-    // $ status "closed"  |  $ _prompt "> "  |  & turn 0
+    // $ status "closed"  |  $* gate_open false  |  $ _prompt "> "  |  & turn 0
     variable_definition: $ => seq(
-      field('sigil', alias(token(seq(choice('$$', '$', '&'), /[ \t]+/)), $.var_def_sigil)),
+      field('sigil', alias(token(seq(choice('$$', '$*', '$', '&'), /[ \t]+/)), $.var_def_sigil)),
       field('name', $.identifier),
       repeat($._script_token),
       optional($.comment),
@@ -385,9 +385,9 @@ module.exports = grammar({
     builtin_function: _ => token(prec(3, choice(
       'print', 'stack', 'stack_size', 'dup', 'drop', 'swap', 'over', 'mod', 'min', 'max', 'floor', 'abs', 'time_ms', 'pick', 'str_concat', 'str_contains', 'str_len', 'str_lower', 'str_upper', 'str_trim', 'str_starts_with', 'str_ends_with', 'str_split', 'to_number',
       'set', 'get', 'exists', 'unset',
-      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory_print', 'player_inventory', 'ambiguous_objects', 'object_move', 'object_parent', 'object_inside', 'object_count', 'object_children_print', 'object_children', 'objects_here', 'object_moved', 'object_describe', 'room_name', 'object_name', 'current_room_name', 'current_object_name', 'object_hide', 'object_show',
+      'player_take', 'player_drop', 'player_use', 'player_has', 'player_inventory_print', 'player_inventory', 'ambiguous_objects', 'object_move', 'object_parent', 'object_holder', 'object_inside', 'object_count', 'object_children_print', 'object_children', 'objects_here', 'object_moved', 'object_describe', 'room_name', 'object_name', 'current_room_name', 'current_object_name', 'object_hide', 'object_show',
       'not', 'and', 'or', 'and_all', 'or_all', 'and_n', 'or_n', 'random',
-      'mud_say', 'mud_emote', 'mud_give', 'mud_online', 'mud_whisper', 'mud_login', 'mud_create_user', 'mud_logout', 'mud_change_password', 'mud_delete_user', 'mud_change_username',
+      'mud_say', 'mud_emote', 'mud_broadcast', 'mud_give', 'mud_online', 'mud_whisper', 'mud_login', 'mud_create_user', 'mud_logout', 'mud_change_password', 'mud_delete_user', 'mud_change_username',
     ))),
 
     operator: _ => token(prec(2, choice(
